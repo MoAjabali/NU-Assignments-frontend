@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شرح خاصية target في وسم a</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8f9fa;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    main {
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    article {
+      margin-bottom: 30px;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 5px;
+    }
+
+    h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 5px;
+    }
+
+    p {
+      margin-bottom: 15px;
+    }
+
+    .code-example {
+      background-color: #f1f1f1;
+      border-right: 4px solid #3498db;
+      padding: 15px;
+      margin: 15px 0;
+      overflow-x: auto;
+      border-radius: 3px;
+    }
+
+    code {
+      font-family: Consolas, Monaco, 'Andale Mono', monospace;
+      color: #e74c3c;
+    }
+
+    a {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      margin: 10px 0;
+      transition: background-color 0.3s;
+    }
+
+    a:hover {
+      background-color: #2980b9;
+    }
+
+    .iframe-container {
+      margin: 30px 0;
+      border: 2px solid #3498db;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+    }
+
+    .note {
+      background-color: #fff3cd;
+      border: 1px solid #ffeeba;
+      border-radius: 5px;
+      padding: 15px;
+      margin: 15px 0;
+    }
+
+    .note h4 {
+      color: #856404;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>شرح خاصية ال target في وسم ال a</header>
+  <main>
+    <article>
+      <h3>1. استخدام target='_blank'</h3>
+      <p>يفتح في الرابط في تبويب جديد</p>
+      <div class="code-example">
+        <code>&lt;a href="page1.html" target="_blank"&gt;فتح في نافذة جديدة&lt;/a&gt;</code>
+      </div>
+      <a href="new-page.html" target="_blank">فتح في نافذة جديدة</a>
+    </article>
+
+    <article>
+      <h3>1. استخدام target='_self'</h3>
+      <p>يفتح في الرابط في نفس التبويب</p>
+      <div class="code-example">
+        <code>&lt;a href="page1.html" target="_self"&gt;فتح في نفس التبويب&lt;/a&gt;</code>
+      </div>
+      <a href="new-page.html" target="_self">فتح في نفس التبويب</a>
+    </article>
+
+    <article>
+      <h3>1. استخدام target='_parent'</h3>
+      <p>يفتح في الرابط في الاب في حال وجود iframe, ويتعامل ك self قي حال عدم وجوده.</p>
+      <div class="code-example">
+        <code>&lt;a href="page1.html" target="_top"&gt;فتح في النافذة الرئيسية&lt;/a&gt;</code>
+      </div>
+      <p>يمكنك تجربة هذه الخاصية من خلال الضغط على الروابط الموجودة في الإطار أدناه.</p>
+    </article>
+    
+    <article>
+      <h3>1. استخدام target='_top'</h3>
+      <p>يفتح في الرابط في الرئيسية في حال وجود iframe, ويتعامل ك self في حال عدم وجوده.</p>
+      <div class="code-example">
+        <code>&lt;a href="page1.html" target="_top"&gt;فتح في نافذة جديدة&lt;/a&gt;</code>
+      </div>
+      <p>الإطار أدناه له اسم "parentFrame"، يمكنك تجربة هذه الخاصية من خلال الروابط الموجودة في الإطار.</p>
+    </article>
+    
+    <div class="iframe-container">
+      <iframe src="frame.html" class="main-iframe" name="parentFrame"></iframe>
+    </div>
+  </main>
+</body>
+</html>
